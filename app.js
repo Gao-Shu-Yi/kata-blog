@@ -251,6 +251,102 @@ function renderRoute() {
   });
 }
 
+function initMusicPlayer() {
+  const player = document.querySelector("#music-player");
+  const toggle = document.querySelector("#music-toggle");
+  const volumeControl = document.querySelector("#music-volume");
+  const audio = document.querySelector("#background-music");
+  const tracks = Array.isArray(site.playlist)
+    ? site.playlist.filter((track) => track && typeof track.src === "string" && track.src.trim())
+    : [];
+  let trackIndex = 0;
+  let lastVolume = 0.35;
+
+  function updateVolume() {
+    const value = Math.round(audio.volume * 100);
+    volumeControl.value = String(value);
+    volumeControl.style.setProperty("--volume-level", `${value}%`);
+    volumeControl.setAttribute("aria-valuetext", `${value}%`);
+  }
+
+  function updateState() {
+    if (!tracks.length) {
+      player.dataset.state = "empty";
+      return;
+    }
+
+    const state = audio.muted || audio.volume === 0 ? "muted" : audio.paused ? "blocked" : "playing";
+    const action = state === "playing" ? "静音" : state === "muted" ? "取消静音" : "播放音乐";
+    const title = String(tracks[trackIndex].title || "背景音乐");
+    player.dataset.state = state;
+    toggle.setAttribute("aria-label", action);
+    toggle.title = `${action} · ${title}`;
+  }
+
+  function loadTrack() {
+    audio.src = tracks[trackIndex].src.trim();
+    audio.load();
+  }
+
+  async function attemptPlay() {
+    try {
+      await audio.play();
+    } catch {
+      player.dataset.state = "blocked";
+    }
+    updateState();
+  }
+
+  toggle.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.muted = false;
+      if (audio.volume === 0) audio.volume = lastVolume;
+      updateVolume();
+      attemptPlay();
+      return;
+    }
+
+    audio.muted = !audio.muted;
+    if (!audio.muted && audio.volume === 0) audio.volume = lastVolume;
+    updateVolume();
+    updateState();
+  });
+
+  volumeControl.addEventListener("input", () => {
+    const value = Number(volumeControl.value) / 100;
+    if (value > 0) lastVolume = value;
+    audio.volume = value;
+    audio.muted = value === 0;
+    updateVolume();
+    if (value > 0 && audio.paused) attemptPlay();
+    updateState();
+  });
+
+  audio.addEventListener("play", updateState);
+  audio.addEventListener("pause", updateState);
+  audio.addEventListener("volumechange", updateState);
+  audio.addEventListener("ended", () => {
+    trackIndex = (trackIndex + 1) % tracks.length;
+    loadTrack();
+    attemptPlay();
+  });
+
+  audio.volume = lastVolume;
+  updateVolume();
+
+  if (!tracks.length) {
+    updateState();
+    return;
+  }
+
+  toggle.disabled = false;
+  volumeControl.disabled = false;
+  loadTrack();
+  attemptPlay();
+}
+
+initMusicPlayer();
+
 app.addEventListener("input", (event) => {
   if (event.target.id !== "log-search") return;
   archiveState.query = event.target.value;

@@ -856,6 +856,124 @@ button {
   color: var(--muted);
 }
 
+.music-player {
+  --volume-level: 35%;
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #294333;
+  background: rgba(5, 7, 5, 0.82);
+}
+
+.music-player[data-state="empty"] {
+  opacity: 0.38;
+}
+
+.music-toggle {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  place-items: center;
+}
+
+.music-toggle:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.music-toggle:disabled,
+.music-volume:disabled {
+  cursor: default;
+}
+
+.music-toggle svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+
+.music-speaker {
+  fill: currentColor;
+}
+
+.music-waves,
+.music-muted-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+
+.music-play-mark {
+  fill: currentColor;
+}
+
+.music-waves,
+.music-muted-mark,
+.music-play-mark {
+  display: none;
+}
+
+.music-player[data-state="playing"] .music-waves,
+.music-player[data-state="muted"] .music-muted-mark,
+.music-player[data-state="blocked"] .music-play-mark {
+  display: block;
+}
+
+.music-volume {
+  width: 72px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.music-volume::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) 0, var(--accent) var(--volume-level), #294333 var(--volume-level), #294333 100%);
+}
+
+.music-volume::-webkit-slider-thumb {
+  width: 6px;
+  height: 12px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--accent);
+}
+
+.music-volume::-moz-range-track {
+  height: 2px;
+  background: #294333;
+}
+
+.music-volume::-moz-range-progress {
+  height: 2px;
+  background: var(--accent);
+}
+
+.music-volume::-moz-range-thumb {
+  width: 6px;
+  height: 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
@@ -930,6 +1048,22 @@ noscript {
 @media (max-width: 600px) {
   .river-background {
     opacity: 0.38;
+  }
+
+  .music-player {
+    left: 16px;
+    bottom: 16px;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  .music-toggle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .music-volume {
+    width: 56px;
   }
 
   .river-quote {
