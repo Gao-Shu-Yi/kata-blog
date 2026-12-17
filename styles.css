@@ -126,6 +126,24 @@ body::before {
   to { transform: translateX(2px); opacity: 0.5; }
 }
 
+.river-quote {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  margin: 0;
+  color: #c4d0c5;
+  opacity: 0.62;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 24px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
 button,
 input {
   font: inherit;
@@ -912,6 +930,15 @@ noscript {
 @media (max-width: 600px) {
   .river-background {
     opacity: 0.38;
+  }
+
+  .river-quote {
+    right: 16px;
+    bottom: 16px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    line-height: 20px;
+    opacity: 0.56;
   }
 
   .container {
