@@ -7,7 +7,9 @@ window.BLOG_DATA = {
     slogan: "记录，而不是展示。",
     description: "一个用于记录文字、想法和生活片段的个人空间。",
     // 添加音乐：{ title: "歌曲名", src: "music/歌曲名.mp3" }，也可填写音频直链。
-    playlist: []
+    playlist: [
+      { title: "ONE OK ROCK - Wherever you are", src: "music/wherever-you-are.mp3" }
+    ]
   },
 
   posts: []
