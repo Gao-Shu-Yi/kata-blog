@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="拾光博客——记录思考，分享热爱。" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>拾光博客 · 记录思考，分享热爱</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232e5b48'/%3E%3Ccircle cx='42' cy='22' r='8' fill='%23ef7952'/%3E%3Cpath d='M18 42V22h8v20zm12 0V30h8v12z' fill='%23fffdf7'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">跳到正文</a>
+
+    <header class="site-header">
+      <div class="navbar container">
+        <a class="brand" href="#/" aria-label="返回博客首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span id="brand-name">拾光</span>
+          <span class="brand-dot">.</span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#/" data-nav="home">首页</a>
+          <a href="#/articles" data-nav="articles">文章</a>
+          <a href="#/about" data-nav="about">关于</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-button" id="search-trigger" type="button" aria-label="搜索文章" title="搜索文章">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          </button>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换主题">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" class="container" tabindex="-1">
+      <div class="page-loading">正在整理文字…</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand footer-brand" href="#/">
+            <span class="brand-mark" aria-hidden="true"><span></span></span>
+            <span data-site-name>拾光</span><span class="brand-dot">.</span>
+          </a>
+          <p class="footer-note">记录思考，分享热爱。</p>
+        </div>
+        <div class="footer-right">
+          <div class="footer-links">
+            <a href="#/articles">文章归档</a>
+            <a href="#/about">关于我</a>
+            <a href="#/" id="back-home">返回首页</a>
+          </div>
+          <p>© <span id="current-year"></span> <span data-site-name>拾光</span> · 用文字留住一些瞬间</p>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>请启用 JavaScript，以浏览博客文章。</noscript>
+  </body>
+</html>
