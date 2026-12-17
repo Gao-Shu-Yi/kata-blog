@@ -63,19 +63,8 @@ function renderHome() {
   app.innerHTML = `
     <section class="hero" aria-labelledby="home-title">
       <div class="terminal">
-        <div class="terminal-bar">
-          <div class="terminal-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span>kata@personal: ~</span>
-          <span>UTF-8</span>
-        </div>
         <div class="terminal-body">
-          <p class="command"><span aria-hidden="true">&gt;</span>initialize personal_log</p>
-          <h1 id="home-title">${escapeHTML(site.name)}<span class="blink" aria-hidden="true">_</span></h1>
-          <p class="hero-slogan">${escapeHTML(site.slogan)}</p>
-          <p class="hero-description">${escapeHTML(site.description)}</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#/logs">VIEW_LOGS <span aria-hidden="true">→</span></a>
-          </div>
+          <h1 id="home-title">${escapeHTML(site.title)}</h1>
         </div>
       </div>
     </section>

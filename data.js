@@ -3,7 +3,7 @@
 window.BLOG_DATA = {
   site: {
     name: "KATA",
-    title: "KATA",
+    title: "KaTa的博客",
     slogan: "记录，而不是展示。",
     description: "一个用于记录文字、想法和生活片段的个人空间。"
   },
