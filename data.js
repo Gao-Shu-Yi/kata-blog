@@ -5,8 +5,7 @@ window.BLOG_DATA = {
     name: "KATA",
     title: "KATA",
     slogan: "记录，而不是展示。",
-    description: "一个用于记录文字、想法和生活片段的个人空间。",
-    bio: "这里是我的个人内容记录空间，用来保存文字、想法和生活片段。"
+    description: "一个用于记录文字、想法和生活片段的个人空间。"
   },
 
   posts: []

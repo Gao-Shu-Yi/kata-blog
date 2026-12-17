@@ -75,7 +75,6 @@ function renderHome() {
           <p class="hero-description">${escapeHTML(site.description)}</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#/logs">VIEW_LOGS <span aria-hidden="true">→</span></a>
-            <a class="button" href="#/about">ABOUT</a>
           </div>
         </div>
       </div>
@@ -172,35 +171,6 @@ function renderLogs() {
   document.title = `记录归档 · ${site.name}`;
 }
 
-function renderAbout() {
-  app.innerHTML = `
-    <section class="page-heading">
-      <p class="command"><span aria-hidden="true">&gt;</span>cat /about.txt</p>
-      <h1>关于这个空间</h1>
-      <p>${escapeHTML(site.description)}</p>
-    </section>
-
-    <div class="about-grid">
-      <section class="panel about-panel">
-        <p class="panel-label">README</p>
-        <h2>${escapeHTML(site.slogan)}</h2>
-        <p>${escapeHTML(site.bio)}</p>
-      </section>
-      <aside class="panel config-panel" aria-label="站点配置">
-        <p class="panel-label">CONFIG</p>
-        <dl class="config-list">
-          <div><dt>BLOG_NAME</dt><dd>${escapeHTML(site.name)}</dd></div>
-          <div><dt>MODE</dt><dd>PERSONAL_LOG</dd></div>
-          <div><dt>THEME</dt><dd>DARK / PIXEL</dd></div>
-          <div><dt>ENTRIES</dt><dd>${countLabel(sortedPosts.length)}</dd></div>
-        </dl>
-      </aside>
-    </div>
-  `;
-
-  document.title = `关于 · ${site.name}`;
-}
-
 function renderContent(content) {
   const paragraphs = String(content || "").split(/\n\s*\n/).map((item) => item.trim()).filter(Boolean);
   if (!paragraphs.length) return "<p>这篇记录还没有正文。</p>";
@@ -267,9 +237,6 @@ function renderRoute() {
   } else if (path === "/logs") {
     activeNav = "logs";
     renderLogs();
-  } else if (path === "/about") {
-    activeNav = "about";
-    renderAbout();
   } else if (path.startsWith("/post/")) {
     activeNav = "logs";
     let slug = "";

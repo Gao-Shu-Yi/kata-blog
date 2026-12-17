@@ -80,7 +80,7 @@ button {
 }
 
 .container {
-  width: min(1040px, calc(100% - 48px));
+  width: min(1280px, calc(100% - 64px));
   margin-inline: auto;
 }
 
@@ -452,8 +452,7 @@ button {
   border-bottom: 1px solid var(--line-strong);
 }
 
-.section-kicker,
-.panel-label {
+.section-kicker {
   margin: 0 0 5px;
   color: var(--accent-dim);
   font-size: 10px;
@@ -714,62 +713,6 @@ button {
   padding-bottom: 88px;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr);
-  gap: 24px;
-  padding: 40px 0 96px;
-}
-
-.panel {
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: 5px 5px 0 var(--black);
-}
-
-.about-panel {
-  padding: clamp(28px, 5vw, 48px);
-}
-
-.about-panel h2 {
-  margin: 24px 0 20px;
-  color: var(--accent);
-  font-size: clamp(22px, 4vw, 32px);
-  line-height: 1.5;
-}
-
-.about-panel > p:last-child {
-  margin: 0;
-  color: var(--muted);
-}
-
-.config-panel {
-  padding: 28px;
-}
-
-.config-list {
-  margin: 22px 0 0;
-}
-
-.config-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  font-size: 11px;
-}
-
-.config-list dt {
-  color: var(--faint);
-}
-
-.config-list dd {
-  margin: 0;
-  color: var(--text);
-  text-align: right;
-}
-
 .article-page {
   max-width: 800px;
   margin-inline: auto;
@@ -956,14 +899,11 @@ noscript {
     grid-template-columns: 1fr;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 600px) {
   .container {
-    width: min(100% - 32px, 1040px);
+    width: min(100% - 32px, 1280px);
   }
 
   .navbar {
@@ -1109,9 +1049,6 @@ noscript {
     margin: 10px 0 0;
   }
 
-  .about-grid {
-    padding-top: 28px;
-  }
 
   .article-page {
     padding-top: 40px;
