@@ -737,6 +737,149 @@ button {
   padding-bottom: 88px;
 }
 
+.write-page {
+  max-width: 880px;
+  padding-bottom: 96px;
+}
+
+.write-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.write-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.write-field {
+  display: grid;
+  gap: 8px;
+}
+
+.write-field > span {
+  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.write-field input,
+.write-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: 0;
+}
+
+.write-field input:focus,
+.write-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-soft);
+}
+
+.write-field input::placeholder,
+.write-field textarea::placeholder {
+  color: var(--faint);
+}
+
+.write-field textarea {
+  min-height: 280px;
+  resize: vertical;
+}
+
+.write-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.write-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.write-status[data-state="error"] {
+  color: #f2a3a3;
+}
+
+.write-status[data-state="done"] {
+  color: var(--accent);
+}
+
+.write-token {
+  margin-top: 36px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.write-token h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.write-token p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.write-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.write-token-row input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--black);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 12px;
+  outline: 0;
+}
+
+.write-token-row input:focus {
+  border-color: var(--accent);
+}
+
+.write-token-row button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.write-token-row button:hover {
+  background: var(--surface-hover);
+  color: var(--text-strong);
+}
+
+.write-token-hint {
+  color: var(--faint) !important;
+}
+
 .article-page {
   max-width: 800px;
   margin-inline: auto;
@@ -1048,6 +1191,10 @@ noscript {
 @media (max-width: 600px) {
   .river-background {
     opacity: 0.38;
+  }
+
+  .write-grid {
+    grid-template-columns: 1fr;
   }
 
   .music-player {
